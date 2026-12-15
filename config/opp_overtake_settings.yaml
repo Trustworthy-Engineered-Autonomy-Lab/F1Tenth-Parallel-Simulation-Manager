@@ -1,16 +1,29 @@
 # ---
-#    Use this file to select the overtake controller node for each of the
-#    different simulator sessions for the opponent (overtker) car. 
-#    These can be found in the overtake_controller/ node. The options are:
+#    Use this file to select the overtake nodes for the opponent (overtaker)
+#    car in each of the different simulator sessions. These can be found in
+#    the overtake_controller/ node.
 #
+#    controller_node - drives the car along the planned path. Options:
 #       - "overtake"              - the regular overtake implementation (overtake.py)
 #       - "overtake_aggressive"   - aggressive implementation (overtake_aggressive.py)
+#
+#    interceptor_node - plans the overtake path (/overtake_spline). Options:
+#       - "interceptor"           - original spline planner, picks a side (interceptor.py)
+#       - "interceptor_left"      - RRT planner, only passes on the LEFT (interceptor_left.py)
+#       - "interceptor_right"     - RRT planner, only passes on the RIGHT (interceptor_right.py)
+#    If interceptor_node is left out, "interceptor" is used.
 # ---
 
 overtake_profiles:
   session_1:
     controller_node: "overtake"
+    interceptor_node: "interceptor"
   session_2:
     controller_node: "overtake_aggressive"
+    interceptor_node: "interceptor"
   session_3:
     controller_node: "overtake"
+    interceptor_node: "interceptor_left"
+  session_4:
+    controller_node: "overtake"
+    interceptor_node: "interceptor_right"
