@@ -21,10 +21,12 @@ NUM_SIMULATIONS="${NUM_SIMULATIONS:-$CONFIG_SIMULATIONS}"
 OVERTAKE_MARGIN="${OVERTAKE_MARGIN:-$CONFIG_MARGIN}"
 SCENARIO_RESET_HOLD_SECONDS="${SCENARIO_RESET_HOLD_SECONDS:-$CONFIG_HOLD}"
 
-docker ps -aq --filter "name=f1tenth_session_" | xargs -r docker rm -f
-docker ps -aq --filter "name=novnc_session_" | xargs -r docker rm -f
+# First session number (e.g. FIRST_SESSION=3 with 2 sessions -> session_3, session_4).
+# Only those sessions' containers are replaced; other sessions' results are untouched.
+FIRST_SESSION="${FIRST_SESSION:-1}"
+LAST_SESSION=$((FIRST_SESSION + NUM_SESSIONS - 1))
 
-for i in $(seq 1 "$NUM_SESSIONS"); do
+for i in $(seq "$FIRST_SESSION" "$LAST_SESSION"); do
   CONTAINER_NAME="f1tenth_session_$i"
   NOVNC_NAME="novnc_session_$i"
   VNC_PORT=$((8080 + i))

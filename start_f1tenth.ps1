@@ -6,7 +6,13 @@ param(
     [ValidateRange(1, 1000000)]
     [int]$NumSimulations = 3,
     [ValidateRange(0.001, 1000000)]
-    [double]$OvertakeMargin = 3.0
+    [double]$OvertakeMargin = 3.0,
+    # Number of the first session to launch. Sessions are numbered
+    # FirstSession .. FirstSession+NumSessions-1, e.g. -FirstSession 3 with
+    # 2 sessions launches session_3 and session_4 and leaves results\session_1
+    # and results\session_2 untouched.
+    [ValidateRange(1, 100)]
+    [int]$FirstSession = 1
 )
 
 $imageName = "f1tenth_gym_ros"
@@ -36,15 +42,18 @@ if (-not $PSBoundParameters.ContainsKey('NumSimulations')) { $NumSimulations = [
 if (-not $PSBoundParameters.ContainsKey('OvertakeMargin')) { $OvertakeMargin = [double]$managerConfig.overtake_margin }
 $marginValue = $OvertakeMargin.ToString([Globalization.CultureInfo]::InvariantCulture)
 $holdValue = ([double]$managerConfig.reset_settle_seconds).ToString([Globalization.CultureInfo]::InvariantCulture)
-Write-Host "Configuration: sessions=$NumSessions, scenarios=$NumSimulations, laps=$MaxLaps, overtake margin=$marginValue m"
+$sessionIds = @($FirstSession..($FirstSession + $NumSessions - 1))
+Write-Host "Configuration: sessions=$NumSessions ($(($sessionIds | ForEach-Object { "session_$_" }) -join ', ')), scenarios=$NumSimulations, laps=$MaxLaps, overtake margin=$marginValue m"
 
-Write-Host "[3/4] Removing old session containers if they exist..."
-# combine with loop below
-$oldSessions = @(docker ps -aq --filter "name=f1tenth_session_")
-if ($oldSessions.Count -gt 0) { docker rm -f @oldSessions | Out-Null }
+Write-Host "[3/4] Removing old containers for these sessions if they exist..."
+# Only the sessions being launched; containers for other session numbers are left alone.
+foreach ($i in $sessionIds) {
+    $old = @(docker ps -aq --filter "name=^/f1tenth_session_${i}$")
+    if ($old.Count -gt 0) { docker rm -f @old | Out-Null }
+}
 
 Write-Host "[4/4] Launching $NumSessions parallel simulation containers..."
-for ($i = 1; $i -le $NumSessions; $i++) {
+foreach ($i in $sessionIds) {
     $containerName = "f1tenth_session_$i"
     $novncName = "novnc_session_$i"  
     $vncPort = 8080 + $i 
@@ -100,9 +109,9 @@ Write-Host "All sessions launched."
 Write-Host "Check running containers with:"
 Write-Host "  docker ps"
 Write-Host ""
-Write-Host "Check logs with:"
-Write-Host "  docker logs -f f1tenth_session_1"
-Write-Host "  docker logs -f f1tenth_session_2"
-Write-Host "  docker logs -f f1tenth_session_3"
+Write-Host "Check logs / view rviz with:"
+foreach ($i in $sessionIds) {
+    Write-Host "  docker logs -f f1tenth_session_$i      http://localhost:$(8080 + $i)/vnc.html"
+}
 Write-Host ""
 Write-Host "Dashboard to view sessions: file://$($repoRoot.Replace('\', '/'))/dashboard.html" -ForegroundColor Cyan
