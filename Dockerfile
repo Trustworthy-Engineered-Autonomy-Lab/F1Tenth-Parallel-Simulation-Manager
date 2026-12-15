@@ -47,6 +47,10 @@ RUN cd f1tenth_gym && \
 # Foxy's Ubuntu packages provide an older SciPy; keep Python 3.8-compatible wheels.
 RUN pip3 install "scipy==1.10.1"
 
+# clustering_rf.py imports cv2.minAreaRect. If it is missing that node dies on
+# startup and maneuver_launch.py tears down the whole pipeline (cars sit still).
+RUN pip3 install "opencv-python-headless==4.8.1.78"
+
 # ros2 gym bridge
 RUN mkdir -p sim_ws/src/f1tenth_gym_ros
 COPY . /sim_ws/src/f1tenth_gym_ros
