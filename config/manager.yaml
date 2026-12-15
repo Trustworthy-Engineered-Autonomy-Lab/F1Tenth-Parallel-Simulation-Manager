@@ -12,8 +12,8 @@
 #                (can also set overtake_reset to true to reset on opp overtaking the ego)
 # -----------
 
-num_sessions: 1     # how many parallel Docker sessions to launch (default: 3)
-num_simulations: 40  # how many simulations will be run on each docker session
+num_sessions: 2     # how many parallel Docker sessions to launch (default: 3)
+num_simulations: 153  # how many simulations will be run on each docker session
 max_laps: 1         # how many laps each simulation should run max (resets after 1 lap IF no overtake)
 reset_settle_seconds: 2.0
 imm_initialization_seconds: 1.5  # continuous fresh observations before defense/passing
@@ -29,207 +29,778 @@ overtake_margin: 3.0 # meters ahead to count as an overtake
 #         opp: [opp_x, opp_y, opp_theta]
 # Defaults: ego=[4, 1, 0], opp=[0, 0, 0]
 sim_start:
-  # ---- High speed-difference scenarios: ego 1.0 m/s, opponent +0.8 to +2.0 m/s faster.
-  # Ego poses reuse original scenarios; the opponent starts 4.0 m behind (same lateral
-  # offset, track heading) so the faster opponent stays behind through WARMUP.
-  s_1:   # left edge, straight (pose from original s_1) 1.3x
-    ego: [-26.6065, -6.3993, 0.2627]
-    opp: [-30.3519, -7.8564, 0.2583]
-    ego_speed: 1.0  # m/s; initial velocity and controller target
-    opp_speed: 1.2  # m/s; +0.6 m/s over the ego
-  s_2:
-    ego: [-26.6065, -6.3993, 0.2627]
-    opp: [-30.3519, -7.8564, 0.2583]
-    ego_speed: 1.0  # m/s; initial velocity and controller target
-    opp_speed: 1.3  # m/s; +0.9m/s
-  s_3:
-    ego: [-26.6065, -6.3993, 0.2627]
-    opp: [-30.3519, -7.8564, 0.2583]
-    ego_speed: 1.0  # m/s; initial velocity and controller target
-    opp_speed: 1.4  # m/s; +1.6 m/s over the ego
-  s_4:
-    ego: [-26.6065, -6.3993, 0.2627]
-    opp: [-30.3519, -7.8564, 0.2583]
-    ego_speed: 1.0  # m/s; initial velocity and controller target
-    opp_speed: 1.5  # m/s; +2.0 m/s over the ego
-  s_5:   # left edge, corner (pose from original s_9)
-    ego: [-26.6065, -6.3993, 0.2627]
-    opp: [-30.3519, -7.8564, 0.2583]
-    ego_speed: 1.0  # m/s; initial velocity and controller target
-    opp_speed: 1.6  # m/s; +0.8 m/s over the ego
-  s_6:
-    ego: [-26.6065, -6.3993, 0.2627]
-    opp: [-30.3519, -7.8564, 0.2583]
-    ego_speed: 1.0  # m/s; initial velocity and controller target
-    opp_speed: 1.7  # m/s; +1.2 m/s over the ego
-  s_7:
-    ego: [-26.6065, -6.3993, 0.2627]
-    opp: [-30.3519, -7.8564, 0.2583]
-    ego_speed: 1.0  # m/s; initial velocity and controller target
-    opp_speed: 1.8  # m/s; +1.6 m/s over the ego
-  s_8:
-    ego: [-26.6065, -6.3993, 0.2627]
-    opp: [-30.3519, -7.8564, 0.2583]
-    ego_speed: 1.0  # m/s; initial velocity and controller target
-    opp_speed: 1.9  # m/s; +2.0 m/s over the ego
-  s_9:   # middle, straight (pose from original s_17)
-    ego: [-26.6065, -6.3993, 0.2627]
-    opp: [-30.3519, -7.8564, 0.2583]
-    ego_speed: 1.0  # m/s; initial velocity and controller target
-    opp_speed: 2.0  # m/s; +0.8 m/s over the ego
-  s_10:
-    ego: [-26.6065, -6.3993, 0.2627]
-    opp: [-30.3519, -7.8564, 0.2583]
-    ego_speed: 2.0  # m/s; initial velocity and controller target
-    opp_speed: 2.4  # m/s; +1.2 m/s over the ego
-  s_11:
-    ego: [-26.6065, -6.3993, 0.2627]
-    opp: [-30.3519, -7.8564, 0.2583]
-    ego_speed: 2.0  # m/s; initial velocity and controller target
-    opp_speed: 2.6  # m/s; +1.6 m/s over the ego
-  s_12:
-    ego: [-26.6065, -6.3993, 0.2627]
-    opp: [-30.3519, -7.8564, 0.2583]
-    ego_speed: 2.0  # m/s; initial velocity and controller target
-    opp_speed: 2.8  # m/s; +2.0 m/s over the ego
-  s_13:   # middle, corner (pose from original s_14)
-    ego: [-26.6065, -6.3993, 0.2627]
-    opp: [-30.3519, -7.8564, 0.2583]
-    ego_speed: 2.0  # m/s; initial velocity and controller target
-    opp_speed: 3.0  # m/s; +0.8 m/s over the ego
-  s_14:
-    ego: [-26.6065, -6.3993, 0.2627]
-    opp: [-30.3519, -7.8564, 0.2583]
-    ego_speed: 2.0  # m/s; initial velocity and controller target
-    opp_speed: 3.2  # m/s; +1.2 m/s over the ego
-  s_15:
-    ego: [-26.6065, -6.3993, 0.2627]
-    opp: [-30.3519, -7.8564, 0.2583]
-    ego_speed: 2.0  # m/s; initial velocity and controller target
-    opp_speed: 3.4  # m/s; +1.6 m/s over the ego
-  s_16:
-    ego: [-26.6065, -6.3993, 0.2627]
-    opp: [-30.3519, -7.8564, 0.2583]
-    ego_speed: 2.0  # m/s; initial velocity and controller target
-    opp_speed: 3.6  # m/s; +2.0 m/s over the ego
-  # ---- Original 24 scenarios (previously s_1 .. s_24).
-  s_17:
-    ego: [-26.6065, -6.3993, 0.2627]
-    opp: [-30.3519, -7.8564, 0.2583] # [opp_x, opp_y, opp_theta]
-    ego_speed: 2.0  # m/s; initial velocity and controller target
-    opp_speed: 3.8  # must exceed ego_speed; safety braking can reduce actual speed
-  s_18:
-    ego: [-26.6065, -6.3993, 0.2627]
-    opp: [-30.3519, -7.8564, 0.2583]
-    ego_speed: 2.0  # m/s; initial velocity and controller target
-    opp_speed: 4.0  # must exceed ego_speed; safety braking can reduce actual speed
-  s_19:
-    ego: [-2.4736, 0.0898, 0.263]
-    opp: [-4.393, -0.4268, 0.2628]
-    ego_speed: 1.2  # m/s; initial velocity and controller target
-    opp_speed: 1.6  # must exceed ego_speed; safety braking can reduce actual speed
-  s_20:
-    ego: [16.1836, 5.2573, 0.3789]
-    opp: [14.368, 4.6369, 0.2895]
-    ego_speed: 0.8  # m/s; initial velocity and controller target
-    opp_speed: 1.2  # must exceed ego_speed; safety braking can reduce actual speed
-  s_21:
-    ego: [20.9294, 17.5381, 1.8624]
-    opp: [21.8072, 16.1719, 1.8588]
-    ego_speed: 1.0  # m/s; initial velocity and controller target
-    opp_speed: 1.4  # must exceed ego_speed; safety braking can reduce actual speed
-  s_22:
-    ego: [22.6637, 9.7698, 1.276]
-    opp: [22.3961, 8.4615, 0.833]
-    ego_speed: 1.2  # m/s; initial velocity and controller target
-    opp_speed: 1.6  # must exceed ego_speed; safety braking can reduce actual speed
-  s_23:
-    ego: [3.0661, 24.4617, -3.117]
-    opp: [5.0533, 24.5108, -3.1171]
-    ego_speed: 0.8  # m/s; initial velocity and controller target
-    opp_speed: 1.2  # must exceed ego_speed; safety braking can reduce actual speed
-  s_24:
-    ego: [-13.835, 24.2548, -3.126]
-    opp: [-11.8636, 24.2648, 3.136]
-    ego_speed: 1.0  # m/s; initial velocity and controller target
-    opp_speed: 1.4  # must exceed ego_speed; safety braking can reduce actual speed
-  s_25:
-    ego: [-30.7131, 18.4919, -2.2577]
-    opp: [-30.0594, 19.9497, -2.3174]
-    ego_speed: 1.2  # m/s; initial velocity and controller target
-    opp_speed: 1.6  # must exceed ego_speed; safety braking can reduce actual speed
-  s_26:
-    ego: [-39.3056, 15.4735, 2.771]
-    opp: [-37.5634, 15.5225, 3.0475]
-    ego_speed: 0.8  # m/s; initial velocity and controller target
-    opp_speed: 1.2  # must exceed ego_speed; safety braking can reduce actual speed
-  s_27:
-    ego: [-45.0149, 22.1675, 2.099]
-    opp: [-44.0182, 20.451, 2.0951]
-    ego_speed: 1.0  # m/s; initial velocity and controller target
-    opp_speed: 1.4  # must exceed ego_speed; safety braking can reduce actual speed
-  s_28:
-    ego: [-48.5574, 34.9703, 1.0991]
-    opp: [-49.1948, 32.8475, 1.4485]
-    ego_speed: 1.2  # m/s; initial velocity and controller target
-    opp_speed: 1.6  # must exceed ego_speed; safety braking can reduce actual speed
-  s_29:
-    ego: [-30.835, 36.0023, -0.1185]
-    opp: [-32.3269, 36.6387, -0.1298]
-    ego_speed: 0.8  # m/s; initial velocity and controller target
-    opp_speed: 1.2  # must exceed ego_speed; safety braking can reduce actual speed
-  s_30:
-    ego: [-13.3978, 43.3055, 1.0182]
-    opp: [-14.6484, 42.3047, 0.913]
-    ego_speed: 1.0  # m/s; initial velocity and controller target
-    opp_speed: 1.4  # must exceed ego_speed; safety braking can reduce actual speed
-  s_31:
-    ego: [-24.4407, 48.2544, 3.1027]
-    opp: [-22.4544, 48.1749, 3.0997]
-    ego_speed: 1.2  # m/s; initial velocity and controller target
-    opp_speed: 1.6  # must exceed ego_speed; safety braking can reduce actual speed
-  s_32:
-    ego: [-12.8746, 46.6328, 2.1197]
-    opp: [-12.6974, 44.8276, 1.3115]
-    ego_speed: 0.8  # m/s; initial velocity and controller target
-    opp_speed: 1.2  # must exceed ego_speed; safety braking can reduce actual speed
-  s_33:
-    ego: [-50.6589, 52.1675, 2.9468]
-    opp: [-49.214, 51.4233, 2.946]
-    ego_speed: 1.0  # m/s; initial velocity and controller target
-    opp_speed: 1.4  # must exceed ego_speed; safety braking can reduce actual speed
-  s_34:
-    ego: [-56.2394, 53.2191, 2.9938]
-    opp: [-54.7816, 52.5169, 2.9584]
-    ego_speed: 1.2  # m/s; initial velocity and controller target
-    opp_speed: 1.6  # must exceed ego_speed; safety braking can reduce actual speed
-  s_35:
-    ego: [-71.904, 47.3664, -0.7868]
-    opp: [-73.3048, 48.7768, -0.7943]
-    ego_speed: 0.8  # m/s; initial velocity and controller target
-    opp_speed: 1.2  # must exceed ego_speed; safety braking can reduce actual speed
-  s_36:
-    ego: [-75.3318, 52.224, -1.9337]
-    opp: [-73.915, 53.1994, -2.8891]
-    ego_speed: 1.0  # m/s; initial velocity and controller target
-    opp_speed: 1.4  # must exceed ego_speed; safety braking can reduce actual speed
-  s_37:
-    ego: [-56.1011, 26.1718, -1.1409]
-    opp: [-56.3429, 27.7791, -1.1411]
-    ego_speed: 1.2  # m/s; initial velocity and controller target
-    opp_speed: 1.6  # must exceed ego_speed; safety braking can reduce actual speed
-  s_38:
-    ego: [-59.1517, 32.5793, -1.0553]
-    opp: [-59.5868, 34.1562, -0.9962]
-    ego_speed: 0.8  # m/s; initial velocity and controller target
-    opp_speed: 1.2  # must exceed ego_speed; safety braking can reduce actual speed
-  s_39:
-    ego: [-44.6889, 5.4501, -0.9496]
-    opp: [-45.845, 7.0672, -0.9511]
-    ego_speed: 1.0  # m/s; initial velocity and controller target
-    opp_speed: 1.4  # must exceed ego_speed; safety braking can reduce actual speed
-  s_40:
-    ego: [-34.4785, -8.5466, -0.4243]
-    opp: [-35.8499, -7.2425, -0.9848]
-    ego_speed: 1.2  # m/s; initial velocity and controller target
-    opp_speed: 1.6  # must exceed ego_speed; safety braking can reduce actual speed
+  # ==== Speed-ratio sweep (paper experiment) ====
+  # Conditions: ego speed {1.0, 1.5, 2.0} m/s x opponent/ego ratio 1.20..2.00 step 0.05 (17)
+  #   = 51 conditions, 3 replicates each = 153 scenarios. Replicates run in blocks (all 51
+  #   conditions of replicate 1, then 2, then 3); condition order shuffled within each block.
+  # Start poses: random, seed 20261215. Ego arc-length position stratified around the track
+  #   within each replicate; ego and opponent lateral offsets uniform in [-0.6, 0.6] m with the
+  #   car footprint >= 0.25 m from both walls; both cars face along the track.
+  # Opponent starts gap = 1.5 m + 2.0 s x (opp_speed - ego_speed) behind the ego (1.9-5.5 m),
+  #   so every opponent is ~1.6-2.3 m behind when RUNNING starts and none can pass during WARMUP.
+  # Each comment line: replicate | ego speed | ratio | ego arc length s | lateral offsets | gap.
+  s_1:   # rep 1 | ego 2.0 | ratio 1.30 | s=171.1 m | d_ego=+0.43 d_opp=-0.52 | gap 2.7 m
+    ego: [-42.1751, 17.9869, 2.197]
+    opp: [-39.6016, 16.854, 2.6051]
+    ego_speed: 2.0
+    opp_speed: 2.6
+  s_2:   # rep 1 | ego 1.0 | ratio 1.60 | s=93.6 m | d_ego=-0.58 d_opp=+0.44 | gap 2.7 m
+    ego: [23.716, 12.7833, 1.8707]
+    opp: [23.3023, 9.9824, 1.5738]
+    ego_speed: 1.0
+    opp_speed: 1.6
+  s_3:   # rep 1 | ego 1.5 | ratio 1.65 | s=136.6 m | d_ego=+0.42 d_opp=+0.18 | gap 3.45 m
+    ego: [-11.3039, 24.603, -3.1365]
+    opp: [-7.851, 24.8098, -3.1101]
+    ego_speed: 1.5
+    opp_speed: 2.475
+  s_4:   # rep 1 | ego 1.0 | ratio 1.85 | s=325.9 m | d_ego=-0.36 d_opp=+0.26 | gap 3.2 m
+    ego: [-58.0524, 29.557, -1.1448]
+    opp: [-58.8854, 32.7123, -1.0714]
+    ego_speed: 1.0
+    opp_speed: 1.85
+  s_5:   # rep 1 | ego 2.0 | ratio 1.60 | s=36.4 m | d_ego=-0.25 d_opp=+0.29 | gap 3.9 m
+    ego: [-27.0192, -7.5516, 0.2688]
+    opp: [-30.9323, -8.0335, 0.2716]
+    ego_speed: 2.0
+    opp_speed: 3.2
+  s_6:   # rep 1 | ego 1.0 | ratio 2.00 | s=10.0 m | d_ego=-0.06 d_opp=+0.38 | gap 3.5 m
+    ego: [-45.2742, 6.1833, -0.9518]
+    opp: [-46.9533, 9.2793, -0.9627]
+    ego_speed: 1.0
+    opp_speed: 2.0
+  s_7:   # rep 1 | ego 1.0 | ratio 1.90 | s=65.9 m | d_ego=-0.13 d_opp=-0.45 | gap 3.3 m
+    ego: [1.466, 0.2392, 0.2627]
+    opp: [-1.6366, -0.9304, 0.263]
+    ego_speed: 1.0
+    opp_speed: 1.9
+  s_8:   # rep 1 | ego 1.5 | ratio 1.95 | s=125.8 m | d_ego=-0.36 d_opp=+0.24 | gap 4.35 m
+    ego: [-0.497, 25.497, -3.1214]
+    opp: [3.8645, 25.0084, -3.1182]
+    ego_speed: 1.5
+    opp_speed: 2.925
+  s_9:   # rep 1 | ego 1.0 | ratio 1.20 | s=217.1 m | d_ego=-0.29 d_opp=+0.27 | gap 1.9 m
+    ego: [-21.6548, 36.2177, 0.3223]
+    opp: [-23.6415, 36.3078, 0.1878]
+    ego_speed: 1.0
+    opp_speed: 1.2
+  s_10:   # rep 1 | ego 1.0 | ratio 1.75 | s=76.0 m | d_ego=-0.23 d_opp=-0.14 | gap 3.0 m
+    ego: [11.2432, 2.7672, 0.2672]
+    opp: [8.322, 2.073, 0.2608]
+    ego_speed: 1.0
+    opp_speed: 1.75
+  s_11:   # rep 1 | ego 2.0 | ratio 1.55 | s=146.9 m | d_ego=-0.40 d_opp=+0.30 | gap 3.7 m
+    ego: [-21.6416, 24.9884, -3.0213]
+    opp: [-17.8905, 24.5486, -3.0975]
+    ego_speed: 2.0
+    opp_speed: 3.1
+  s_12:   # rep 1 | ego 2.0 | ratio 1.90 | s=43.4 m | d_ego=-0.26 d_opp=+0.45 | gap 5.1 m
+    ego: [-20.2269, -5.7303, 0.2621]
+    opp: [-25.3343, -6.3726, 0.2609]
+    ego_speed: 2.0
+    opp_speed: 3.8
+  s_13:   # rep 1 | ego 1.5 | ratio 1.90 | s=271.7 m | d_ego=+0.35 d_opp=+0.54 | gap 4.2 m
+    ego: [-51.6496, 51.9933, 2.9448]
+    opp: [-47.5656, 50.9924, 2.9464]
+    ego_speed: 1.5
+    opp_speed: 2.85
+  s_14:   # rep 1 | ego 1.0 | ratio 1.80 | s=238.9 m | d_ego=+0.17 d_opp=+0.01 | gap 3.1 m
+    ego: [-19.1653, 47.8346, 3.0922]
+    opp: [-16.0601, 47.863, 3.0972]
+    ego_speed: 1.0
+    opp_speed: 1.8
+  s_15:   # rep 1 | ego 1.5 | ratio 1.40 | s=156.2 m | d_ego=-0.22 d_opp=-0.42 | gap 2.7 m
+    ego: [-30.0129, 20.8728, -2.3817]
+    opp: [-27.9886, 22.7236, -2.5137]
+    ego_speed: 1.5
+    opp_speed: 2.1
+  s_16:   # rep 1 | ego 1.5 | ratio 2.00 | s=283.9 m | d_ego=-0.44 d_opp=+0.56 | gap 4.5 m
+    ego: [-63.6687, 54.2109, -3.1343]
+    opp: [-59.2199, 53.0033, 3.0572]
+    ego_speed: 1.5
+    opp_speed: 3.0
+  s_17:   # rep 1 | ego 1.5 | ratio 1.35 | s=214.0 m | d_ego=+0.34 d_opp=-0.47 | gap 2.55 m
+    ego: [-24.8903, 36.1667, 0.1399]
+    opp: [-27.3877, 35.1599, -0.0102]
+    ego_speed: 1.5
+    opp_speed: 2.025
+  s_18:   # rep 1 | ego 1.0 | ratio 1.50 | s=234.7 m | d_ego=-0.55 d_opp=-0.58 | gap 2.5 m
+    ego: [-14.9435, 48.359, 3.0725]
+    opp: [-12.2108, 47.4364, 2.2435]
+    ego_speed: 1.0
+    opp_speed: 1.5
+  s_19:   # rep 1 | ego 2.0 | ratio 1.25 | s=222.8 m | d_ego=-0.56 d_opp=-0.47 | gap 2.5 m
+    ego: [-16.4403, 38.8316, 0.7135]
+    opp: [-18.6134, 37.4017, 0.5087]
+    ego_speed: 2.0
+    opp_speed: 2.5
+  s_20:   # rep 1 | ego 2.0 | ratio 1.50 | s=104.1 m | d_ego=+0.37 d_opp=+0.32 | gap 3.5 m
+    ego: [19.779, 22.4114, 2.0129]
+    opp: [20.8919, 19.1571, 1.8528]
+    ego_speed: 2.0
+    opp_speed: 3.0
+  s_21:   # rep 1 | ego 1.5 | ratio 1.75 | s=55.1 m | d_ego=+0.45 d_opp=-0.50 | gap 3.75 m
+    ego: [-9.1369, -2.0138, 0.2625]
+    opp: [-12.5127, -3.9004, 0.2632]
+    ego_speed: 1.5
+    opp_speed: 2.625
+  s_22:   # rep 1 | ego 2.0 | ratio 1.65 | s=152.0 m | d_ego=-0.31 d_opp=-0.06 | gap 4.1 m
+    ego: [-26.6214, 23.4687, -2.6455]
+    opp: [-22.5994, 24.5068, -2.9751]
+    ego_speed: 2.0
+    opp_speed: 3.3
+  s_23:   # rep 1 | ego 1.5 | ratio 1.30 | s=129.5 m | d_ego=-0.22 d_opp=-0.11 | gap 2.4 m
+    ego: [-4.2258, 25.2675, -3.1185]
+    opp: [-1.8239, 25.2148, -3.1195]
+    ego_speed: 1.5
+    opp_speed: 1.95
+  s_24:   # rep 1 | ego 2.0 | ratio 1.40 | s=262.8 m | d_ego=+0.46 d_opp=+0.08 | gap 3.1 m
+    ego: [-42.9075, 50.1615, 2.9488]
+    opp: [-39.7923, 49.939, 2.9504]
+    ego_speed: 2.0
+    opp_speed: 2.8
+  s_25:   # rep 1 | ego 1.0 | ratio 1.45 | s=315.0 m | d_ego=-0.19 d_opp=+0.42 | gap 2.4 m
+    ego: [-63.7163, 38.695, -0.8274]
+    opp: [-64.9258, 40.8555, -0.8049]
+    ego_speed: 1.0
+    opp_speed: 1.45
+  s_26:   # rep 1 | ego 2.0 | ratio 1.95 | s=175.9 m | d_ego=+0.41 d_opp=+0.01 | gap 5.3 m
+    ego: [-44.6451, 22.1895, 2.1004]
+    opp: [-41.5502, 17.8642, 2.2536]
+    ego_speed: 2.0
+    opp_speed: 3.9
+  s_27:   # rep 1 | ego 1.0 | ratio 1.65 | s=21.1 m | d_ego=-0.46 d_opp=-0.51 | gap 2.8 m
+    ego: [-39.1486, -3.1031, -0.931]
+    opp: [-40.83, -0.8463, -0.9605]
+    ego_speed: 1.0
+    opp_speed: 1.65
+  s_28:   # rep 1 | ego 1.0 | ratio 1.55 | s=200.8 m | d_ego=+0.37 d_opp=-0.18 | gap 2.6 m
+    ego: [-37.8042, 37.5361, -0.2024]
+    opp: [-40.4583, 37.4981, -0.1608]
+    ego_speed: 1.0
+    opp_speed: 1.55
+  s_29:   # rep 1 | ego 1.0 | ratio 1.30 | s=201.9 m | d_ego=-0.18 d_opp=+0.33 | gap 2.1 m
+    ego: [-36.7836, 36.768, -0.1989]
+    opp: [-38.7376, 37.6889, -0.2066]
+    ego_speed: 1.0
+    opp_speed: 1.3
+  s_30:   # rep 1 | ego 1.0 | ratio 1.70 | s=276.1 m | d_ego=-0.00 d_opp=-0.34 | gap 2.9 m
+    ego: [-55.932, 53.1762, 2.9794]
+    opp: [-53.0148, 52.974, 2.9425]
+    ego_speed: 1.0
+    opp_speed: 1.7
+  s_31:   # rep 1 | ego 2.0 | ratio 1.45 | s=322.1 m | d_ego=+0.47 d_opp=-0.37 | gap 3.3 m
+    ego: [-59.0404, 33.3953, -1.0216]
+    opp: [-61.5912, 35.6849, -0.9889]
+    ego_speed: 2.0
+    opp_speed: 2.9
+  s_32:   # rep 1 | ego 1.0 | ratio 1.40 | s=117.1 m | d_ego=+0.11 d_opp=+0.38 | gap 2.3 m
+    ego: [8.1527, 25.2331, -3.118]
+    opp: [10.4555, 25.0123, -3.1259]
+    ego_speed: 1.0
+    opp_speed: 1.4
+  s_33:   # rep 1 | ego 1.5 | ratio 1.20 | s=301.7 m | d_ego=-0.45 d_opp=-0.12 | gap 2.1 m
+    ego: [-73.1974, 48.0663, -0.7777]
+    opp: [-74.4725, 49.7638, -0.7741]
+    ego_speed: 1.5
+    opp_speed: 1.8
+  s_34:   # rep 1 | ego 2.0 | ratio 1.80 | s=252.0 m | d_ego=-0.59 d_opp=-0.18 | gap 4.7 m
+    ego: [-32.1561, 49.3268, 3.0308]
+    opp: [-27.5283, 48.534, 3.0898]
+    ego_speed: 2.0
+    opp_speed: 3.6
+  s_35:   # rep 1 | ego 1.0 | ratio 1.25 | s=48.3 m | d_ego=-0.10 d_opp=+0.24 | gap 2.0 m
+    ego: [-15.4992, -4.2995, 0.2628]
+    opp: [-17.519, -4.4908, 0.2635]
+    ego_speed: 1.0
+    opp_speed: 1.25
+  s_36:   # rep 1 | ego 2.0 | ratio 1.70 | s=96.9 m | d_ego=-0.11 d_opp=-0.58 | gap 4.3 m
+    ego: [22.3619, 15.7396, 1.8509]
+    opp: [24.021, 11.7314, 1.8321]
+    ego_speed: 2.0
+    opp_speed: 3.4
+  s_37:   # rep 1 | ego 2.0 | ratio 1.75 | s=165.2 m | d_ego=+0.31 d_opp=+0.27 | gap 4.5 m
+    ego: [-36.8058, 15.3489, -3.1191]
+    opp: [-32.5091, 17.0343, -2.3884]
+    ego_speed: 2.0
+    opp_speed: 3.5
+  s_38:   # rep 1 | ego 2.0 | ratio 1.35 | s=259.5 m | d_ego=+0.07 d_opp=-0.06 | gap 2.9 m
+    ego: [-39.6381, 49.9186, 2.9504]
+    opp: [-36.7635, 49.5138, 2.9632]
+    ego_speed: 2.0
+    opp_speed: 2.7
+  s_39:   # rep 1 | ego 1.0 | ratio 1.95 | s=341.5 m | d_ego=+0.04 d_opp=+0.33 | gap 3.4 m
+    ego: [-51.0212, 15.6599, -1.0863]
+    opp: [-52.3106, 18.8133, -1.1128]
+    ego_speed: 1.0
+    opp_speed: 1.95
+  s_40:   # rep 1 | ego 1.5 | ratio 1.55 | s=183.9 m | d_ego=-0.42 d_opp=-0.01 | gap 3.15 m
+    ego: [-47.7548, 29.5703, 1.9596]
+    opp: [-46.6543, 26.6369, 2.0627]
+    ego_speed: 1.5
+    opp_speed: 2.325
+  s_41:   # rep 1 | ego 1.5 | ratio 1.80 | s=306.2 m | d_ego=-0.58 d_opp=-0.56 | gap 3.9 m
+    ego: [-70.1685, 44.804, -0.8008]
+    opp: [-72.8811, 47.5909, -0.7817]
+    ego_speed: 1.5
+    opp_speed: 2.7
+  s_42:   # rep 1 | ego 1.0 | ratio 1.35 | s=242.6 m | d_ego=+0.28 d_opp=+0.07 | gap 2.2 m
+    ego: [-22.8605, 47.8956, 3.097]
+    opp: [-20.6536, 48.0027, 3.0958]
+    ego_speed: 1.0
+    opp_speed: 1.35
+  s_43:   # rep 1 | ego 1.5 | ratio 1.25 | s=1.9 m | d_ego=+0.02 d_opp=+0.32 | gap 2.25 m
+    ego: [-49.6559, 13.0374, -1.0746]
+    opp: [-50.4413, 15.1668, -1.0851]
+    ego_speed: 1.5
+    opp_speed: 1.875
+  s_44:   # rep 1 | ego 1.5 | ratio 1.45 | s=68.6 m | d_ego=-0.48 d_opp=-0.13 | gap 2.85 m
+    ego: [4.1452, 0.5964, 0.2626]
+    opp: [1.3022, 0.194, 0.2626]
+    ego_speed: 1.5
+    opp_speed: 2.175
+  s_45:   # rep 1 | ego 2.0 | ratio 2.00 | s=192.1 m | d_ego=-0.50 d_opp=-0.17 | gap 5.5 m
+    ego: [-45.9347, 36.3512, 0.6187]
+    opp: [-48.4504, 32.0522, 1.5551]
+    ego_speed: 2.0
+    opp_speed: 4.0
+  s_46:   # rep 1 | ego 1.5 | ratio 1.85 | s=111.5 m | d_ego=-0.01 d_opp=-0.18 | gap 4.05 m
+    ego: [13.7399, 25.4857, -3.1195]
+    opp: [17.7944, 25.0945, 2.7139]
+    ego_speed: 1.5
+    opp_speed: 2.775
+  s_47:   # rep 1 | ego 1.5 | ratio 1.70 | s=331.6 m | d_ego=-0.53 d_opp=-0.16 | gap 3.6 m
+    ego: [-55.8317, 24.2848, -1.141]
+    opp: [-56.9919, 27.7131, -1.1405]
+    ego_speed: 1.5
+    opp_speed: 2.55
+  s_48:   # rep 1 | ego 2.0 | ratio 1.85 | s=81.2 m | d_ego=-0.46 d_opp=+0.39 | gap 4.9 m
+    ego: [16.3688, 3.9678, 0.3703]
+    opp: [11.3852, 3.4434, 0.2677]
+    ego_speed: 2.0
+    opp_speed: 3.7
+  s_49:   # rep 1 | ego 1.5 | ratio 1.50 | s=294.4 m | d_ego=+0.24 d_opp=+0.13 | gap 3.0 m
+    ego: [-74.1453, 52.9989, -3.0371]
+    opp: [-71.1778, 53.4623, -3.0361]
+    ego_speed: 1.5
+    opp_speed: 2.25
+  s_50:   # rep 1 | ego 1.5 | ratio 1.60 | s=28.4 m | d_ego=-0.05 d_opp=+0.18 | gap 3.3 m
+    ego: [-34.8479, -8.8816, -0.5499]
+    opp: [-36.3812, -5.9638, -1.0433]
+    ego_speed: 1.5
+    opp_speed: 2.4
+  s_51:   # rep 1 | ego 2.0 | ratio 1.20 | s=14.6 m | d_ego=-0.44 d_opp=-0.32 | gap 2.3 m
+    ego: [-42.9414, 2.2525, -0.9505]
+    opp: [-44.1784, 4.1959, -0.9515]
+    ego_speed: 2.0
+    opp_speed: 2.4
+  s_52:   # rep 2 | ego 2.0 | ratio 1.75 | s=197.7 m | d_ego=+0.26 d_opp=+0.31 | gap 4.5 m
+    ego: [-40.8532, 38.0018, -0.1351]
+    opp: [-45.4339, 37.5787, 0.4371]
+    ego_speed: 2.0
+    opp_speed: 3.5
+  s_53:   # rep 2 | ego 1.5 | ratio 1.90 | s=86.4 m | d_ego=-0.34 d_opp=-0.46 | gap 4.2 m
+    ego: [20.9624, 6.4802, 0.5352]
+    opp: [17.2868, 4.358, 0.4283]
+    ego_speed: 1.5
+    opp_speed: 2.85
+  s_54:   # rep 2 | ego 1.0 | ratio 1.20 | s=102.9 m | d_ego=-0.13 d_opp=-0.57 | gap 1.9 m
+    ego: [20.6723, 21.4891, 1.8832]
+    opp: [21.6305, 19.7838, 1.8515]
+    ego_speed: 1.0
+    opp_speed: 1.2
+  s_55:   # rep 2 | ego 1.5 | ratio 1.65 | s=187.2 m | d_ego=+0.47 d_opp=-0.21 | gap 3.45 m
+    ego: [-49.0562, 32.6656, 1.4794]
+    opp: [-47.8825, 29.3323, 1.9827]
+    ego_speed: 1.5
+    opp_speed: 2.475
+  s_56:   # rep 2 | ego 2.0 | ratio 1.65 | s=165.2 m | d_ego=+0.34 d_opp=-0.40 | gap 4.1 m
+    ego: [-36.7649, 15.3101, -3.113]
+    opp: [-33.2229, 17.3056, -2.4551]
+    ego_speed: 2.0
+    opp_speed: 3.3
+  s_57:   # rep 2 | ego 2.0 | ratio 1.40 | s=129.3 m | d_ego=+0.16 d_opp=+0.04 | gap 3.1 m
+    ego: [-4.0216, 24.8896, -3.1163]
+    opp: [-0.9259, 25.0869, -3.122]
+    ego_speed: 2.0
+    opp_speed: 2.8
+  s_58:   # rep 2 | ego 1.5 | ratio 2.00 | s=99.2 m | d_ego=+0.01 d_opp=+0.18 | gap 4.5 m
+    ego: [21.5813, 17.9181, 1.8668]
+    opp: [22.6803, 13.5507, 1.8589]
+    ego_speed: 1.5
+    opp_speed: 3.0
+  s_59:   # rep 2 | ego 2.0 | ratio 1.25 | s=271.3 m | d_ego=-0.04 d_opp=-0.23 | gap 2.5 m
+    ego: [-51.1656, 52.299, 2.9454]
+    opp: [-48.6774, 51.9922, 2.9444]
+    ego_speed: 2.0
+    opp_speed: 2.5
+  s_60:   # rep 2 | ego 1.0 | ratio 1.25 | s=36.2 m | d_ego=+0.14 d_opp=+0.35 | gap 2.0 m
+    ego: [-27.2804, -7.2232, 0.2687]
+    opp: [-29.264, -7.5307, 0.2521]
+    ego_speed: 1.0
+    opp_speed: 1.25
+  s_61:   # rep 2 | ego 1.5 | ratio 1.50 | s=244.6 m | d_ego=+0.10 d_opp=+0.11 | gap 3.0 m
+    ego: [-24.8719, 48.1611, 3.105]
+    opp: [-21.8757, 48.0236, 3.0979]
+    ego_speed: 1.5
+    opp_speed: 2.25
+  s_62:   # rep 2 | ego 2.0 | ratio 1.70 | s=322.8 m | d_ego=-0.22 d_opp=-0.52 | gap 4.3 m
+    ego: [-59.2817, 32.4362, -1.0747]
+    opp: [-61.8768, 35.8491, -0.9855]
+    ego_speed: 2.0
+    opp_speed: 3.4
+  s_63:   # rep 2 | ego 2.0 | ratio 2.00 | s=59.3 m | d_ego=+0.42 d_opp=+0.21 | gap 5.5 m
+    ego: [-5.0014, -0.9367, 0.2627]
+    opp: [-10.2584, -2.5665, 0.2619]
+    ego_speed: 2.0
+    opp_speed: 4.0
+  s_64:   # rep 2 | ego 2.0 | ratio 1.55 | s=160.6 m | d_ego=+0.57 d_opp=-0.34 | gap 3.7 m
+    ego: [-32.2465, 16.8778, -2.3744]
+    opp: [-30.6163, 20.4246, -2.305]
+    ego_speed: 2.0
+    opp_speed: 3.1
+  s_65:   # rep 2 | ego 1.5 | ratio 1.40 | s=330.1 m | d_ego=-0.54 d_opp=-0.48 | gap 2.7 m
+    ego: [-56.4876, 25.6908, -1.1404]
+    opp: [-57.5595, 28.1701, -1.1414]
+    ego_speed: 1.5
+    opp_speed: 2.1
+  s_66:   # rep 2 | ego 1.5 | ratio 1.95 | s=24.5 m | d_ego=+0.41 d_opp=+0.53 | gap 4.35 m
+    ego: [-36.4687, -5.379, -1.0161]
+    opp: [-38.9214, -1.7517, -0.9474]
+    ego_speed: 1.5
+    opp_speed: 2.925
+  s_67:   # rep 2 | ego 1.0 | ratio 1.45 | s=30.0 m | d_ego=-0.05 d_opp=-0.21 | gap 2.4 m
+    ego: [-33.1965, -8.9911, 0.181]
+    opp: [-35.507, -8.428, -0.9771]
+    ego_speed: 1.0
+    opp_speed: 1.45
+  s_68:   # rep 2 | ego 1.5 | ratio 1.45 | s=48.0 m | d_ego=-0.07 d_opp=-0.40 | gap 2.85 m
+    ego: [-15.8316, -4.3517, 0.2629]
+    opp: [-18.4972, -5.4137, 0.2629]
+    ego_speed: 1.5
+    opp_speed: 2.175
+  s_69:   # rep 2 | ego 2.0 | ratio 1.85 | s=3.4 m | d_ego=-0.13 d_opp=-0.39 | gap 4.9 m
+    ego: [-49.0474, 11.6523, -1.0486]
+    opp: [-51.6036, 15.8498, -1.0881]
+    ego_speed: 2.0
+    opp_speed: 3.7
+  s_70:   # rep 2 | ego 1.0 | ratio 1.75 | s=268.1 m | d_ego=-0.10 d_opp=-0.18 | gap 3.0 m
+    ego: [-48.0354, 51.7375, 2.9451]
+    opp: [-45.0775, 51.2344, 2.949]
+    ego_speed: 1.0
+    opp_speed: 1.75
+  s_71:   # rep 2 | ego 1.0 | ratio 2.00 | s=337.0 m | d_ego=-0.29 d_opp=-0.29 | gap 3.5 m
+    ego: [-53.3325, 19.494, -1.1211]
+    opp: [-54.8193, 22.6681, -1.1388]
+    ego_speed: 1.0
+    opp_speed: 2.0
+  s_72:   # rep 2 | ego 2.0 | ratio 1.45 | s=146.4 m | d_ego=+0.44 d_opp=-0.36 | gap 3.3 m
+    ego: [-21.0278, 24.2161, -3.0412]
+    opp: [-17.7947, 25.2154, -3.0967]
+    ego_speed: 2.0
+    opp_speed: 2.9
+  s_73:   # rep 2 | ego 2.0 | ratio 1.35 | s=320.7 m | d_ego=-0.04 d_opp=-0.19 | gap 2.9 m
+    ego: [-60.2461, 34.2895, -0.9647]
+    opp: [-61.9938, 36.6041, -0.9554]
+    ego_speed: 2.0
+    opp_speed: 2.7
+  s_74:   # rep 2 | ego 1.5 | ratio 1.30 | s=176.7 m | d_ego=+0.39 d_opp=+0.33 | gap 2.4 m
+    ego: [-45.018, 22.8746, 2.1029]
+    opp: [-43.761, 20.8339, 2.0917]
+    ego_speed: 1.5
+    opp_speed: 1.95
+  s_75:   # rep 2 | ego 1.0 | ratio 1.80 | s=239.3 m | d_ego=+0.40 d_opp=-0.40 | gap 3.1 m
+    ego: [-19.5923, 47.6292, 3.0922]
+    opp: [-16.4595, 48.2922, 3.1013]
+    ego_speed: 1.0
+    opp_speed: 1.8
+  s_76:   # rep 2 | ego 1.5 | ratio 1.85 | s=205.3 m | d_ego=-0.28 d_opp=-0.47 | gap 4.05 m
+    ego: [-33.5342, 36.0432, -0.152]
+    opp: [-37.5621, 36.6239, -0.2004]
+    ego_speed: 1.5
+    opp_speed: 2.775
+  s_77:   # rep 2 | ego 1.0 | ratio 1.30 | s=120.5 m | d_ego=+0.10 d_opp=+0.04 | gap 2.1 m
+    ego: [4.7913, 25.1665, -3.1181]
+    opp: [6.8893, 25.2758, -3.1167]
+    ego_speed: 1.0
+    opp_speed: 1.3
+  s_78:   # rep 2 | ego 1.0 | ratio 1.65 | s=11.1 m | d_ego=-0.39 d_opp=-0.19 | gap 2.8 m
+    ego: [-44.9446, 5.149, -0.9534]
+    opp: [-46.4042, 7.5444, -0.9438]
+    ego_speed: 1.0
+    opp_speed: 1.65
+  s_79:   # rep 2 | ego 2.0 | ratio 1.30 | s=150.3 m | d_ego=-0.43 d_opp=-0.21 | gap 2.7 m
+    ego: [-25.0866, 24.2713, -2.8044]
+    opp: [-22.3549, 24.7046, -2.9888]
+    ego_speed: 2.0
+    opp_speed: 2.6
+  s_80:   # rep 2 | ego 1.0 | ratio 1.40 | s=17.8 m | d_ego=+0.10 d_opp=-0.02 | gap 2.3 m
+    ego: [-40.6159, -0.0813, -0.9592]
+    opp: [-42.0403, 1.7288, -0.9518]
+    ego_speed: 1.0
+    opp_speed: 1.4
+  s_81:   # rep 2 | ego 1.0 | ratio 1.50 | s=260.8 m | d_ego=-0.07 d_opp=-0.07 | gap 2.5 m
+    ego: [-40.8194, 50.2931, 2.9511]
+    opp: [-38.3654, 49.8162, 2.953]
+    ego_speed: 1.0
+    opp_speed: 1.5
+  s_82:   # rep 2 | ego 1.5 | ratio 1.25 | s=93.6 m | d_ego=-0.10 d_opp=-0.33 | gap 2.25 m
+    ego: [23.2766, 12.5593, 1.8695]
+    opp: [24.0443, 10.3863, 1.687]
+    ego_speed: 1.5
+    opp_speed: 1.875
+  s_83:   # rep 2 | ego 1.5 | ratio 1.70 | s=210.3 m | d_ego=+0.53 d_opp=+0.22 | gap 3.6 m
+    ego: [-28.4155, 36.224, -0.0997]
+    opp: [-32.0173, 36.3432, -0.1148]
+    ego_speed: 1.5
+    opp_speed: 2.55
+  s_84:   # rep 2 | ego 2.0 | ratio 1.20 | s=306.4 m | d_ego=+0.58 d_opp=+0.50 | gap 2.3 m
+    ego: [-69.1726, 45.4504, -0.8009]
+    opp: [-70.8352, 47.0469, -0.7939]
+    ego_speed: 2.0
+    opp_speed: 2.4
+  s_85:   # rep 2 | ego 1.0 | ratio 1.85 | s=139.9 m | d_ego=-0.28 d_opp=-0.16 | gap 3.2 m
+    ego: [-14.6269, 25.2828, -3.118]
+    opp: [-11.4214, 25.1783, -3.1359]
+    ego_speed: 1.0
+    opp_speed: 1.85
+  s_86:   # rep 2 | ego 1.0 | ratio 1.95 | s=41.7 m | d_ego=-0.28 d_opp=+0.53 | gap 3.4 m
+    ego: [-21.819, -6.1788, 0.2637]
+    opp: [-25.311, -6.283, 0.2608]
+    ego_speed: 1.0
+    opp_speed: 1.95
+  s_87:   # rep 2 | ego 1.5 | ratio 1.80 | s=234.0 m | d_ego=-0.14 d_opp=+0.50 | gap 3.9 m
+    ego: [-14.186, 47.8715, 3.0045]
+    opp: [-12.9481, 45.1443, 1.2591]
+    ego_speed: 1.5
+    opp_speed: 2.7
+  s_88:   # rep 2 | ego 1.0 | ratio 1.55 | s=168.7 m | d_ego=-0.29 d_opp=+0.17 | gap 2.6 m
+    ego: [-39.9834, 16.8234, 2.5502]
+    opp: [-37.7469, 15.5268, 3.03]
+    ego_speed: 1.0
+    opp_speed: 1.55
+  s_89:   # rep 2 | ego 2.0 | ratio 1.60 | s=73.4 m | d_ego=-0.46 d_opp=+0.51 | gap 3.9 m
+    ego: [8.8215, 1.878, 0.259]
+    opp: [4.8045, 1.803, 0.2633]
+    ego_speed: 2.0
+    opp_speed: 3.2
+  s_90:   # rep 2 | ego 1.5 | ratio 1.35 | s=62.7 m | d_ego=-0.30 d_opp=-0.41 | gap 2.55 m
+    ego: [-1.6209, -0.768, 0.2629]
+    opp: [-4.0532, -1.5422, 0.263]
+    ego_speed: 1.5
+    opp_speed: 2.025
+  s_91:   # rep 2 | ego 1.0 | ratio 1.90 | s=122.9 m | d_ego=-0.50 d_opp=+0.27 | gap 3.3 m
+    ego: [2.4163, 25.7041, -3.1154]
+    opp: [5.7351, 25.0137, -3.117]
+    ego_speed: 1.0
+    opp_speed: 1.9
+  s_92:   # rep 2 | ego 2.0 | ratio 1.50 | s=219.2 m | d_ego=+0.23 d_opp=+0.12 | gap 3.5 m
+    ego: [-19.9181, 37.5212, 0.45]
+    opp: [-23.1272, 36.2545, 0.2058]
+    ego_speed: 2.0
+    opp_speed: 3.0
+  s_93:   # rep 2 | ego 1.5 | ratio 1.20 | s=309.4 m | d_ego=+0.04 d_opp=+0.06 | gap 2.1 m
+    ego: [-67.4255, 42.8825, -0.7958]
+    opp: [-68.8823, 44.3948, -0.7994]
+    ego_speed: 1.5
+    opp_speed: 1.8
+  s_94:   # rep 2 | ego 2.0 | ratio 1.90 | s=75.5 m | d_ego=+0.06 d_opp=-0.33 | gap 5.1 m
+    ego: [10.655, 2.9078, 0.264]
+    opp: [5.8315, 1.2089, 0.2647]
+    ego_speed: 2.0
+    opp_speed: 3.8
+  s_95:   # rep 2 | ego 1.0 | ratio 1.70 | s=254.2 m | d_ego=+0.50 d_opp=-0.55 | gap 2.9 m
+    ego: [-34.4309, 48.5425, 2.9808]
+    opp: [-31.4238, 49.2118, 3.0475]
+    ego_speed: 1.0
+    opp_speed: 1.7
+  s_96:   # rep 2 | ego 2.0 | ratio 1.80 | s=277.0 m | d_ego=-0.04 d_opp=+0.07 | gap 4.7 m
+    ego: [-56.7643, 53.3396, 3.0025]
+    opp: [-52.1615, 52.384, 2.9434]
+    ego_speed: 2.0
+    opp_speed: 3.6
+  s_97:   # rep 2 | ego 1.5 | ratio 1.75 | s=290.7 m | d_ego=-0.47 d_opp=-0.14 | gap 3.75 m
+    ego: [-70.4829, 54.1295, -3.0621]
+    opp: [-66.698, 53.9106, 3.1382]
+    ego_speed: 1.5
+    opp_speed: 2.625
+  s_98:   # rep 2 | ego 1.0 | ratio 1.35 | s=283.3 m | d_ego=-0.31 d_opp=-0.18 | gap 2.2 m
+    ego: [-63.0759, 54.0865, 3.1406]
+    opp: [-60.8654, 53.8788, 3.0724]
+    ego_speed: 1.0
+    opp_speed: 1.35
+  s_99:   # rep 2 | ego 1.5 | ratio 1.55 | s=189.5 m | d_ego=+0.29 d_opp=-0.16 | gap 3.15 m
+    ego: [-48.2169, 34.9755, 1.0728]
+    opp: [-48.4553, 31.7953, 1.5905]
+    ego_speed: 1.5
+    opp_speed: 2.325
+  s_100:   # rep 2 | ego 2.0 | ratio 1.95 | s=227.9 m | d_ego=-0.31 d_opp=-0.20 | gap 5.3 m
+    ego: [-13.2024, 42.9342, 0.9627]
+    opp: [-16.8109, 38.9815, 0.7004]
+    ego_speed: 2.0
+    opp_speed: 3.9
+  s_101:   # rep 2 | ego 1.0 | ratio 1.60 | s=113.5 m | d_ego=+0.38 d_opp=-0.27 | gap 2.7 m
+    ego: [11.7757, 25.0353, -3.1188]
+    opp: [14.4687, 25.7545, 3.1317]
+    ego_speed: 1.0
+    opp_speed: 1.6
+  s_102:   # rep 2 | ego 1.5 | ratio 1.60 | s=296.2 m | d_ego=-0.27 d_opp=-0.27 | gap 3.3 m
+    ego: [-76.032, 52.7865, -2.0595]
+    opp: [-72.7149, 53.6801, -3.0125]
+    ego_speed: 1.5
+    opp_speed: 2.4
+  s_103:   # rep 3 | ego 2.0 | ratio 1.85 | s=304.3 m | d_ego=+0.32 d_opp=-0.60 | gap 4.9 m
+    ego: [-70.8449, 46.7996, -0.7949]
+    opp: [-74.9823, 49.5903, -0.7788]
+    ego_speed: 2.0
+    opp_speed: 3.7
+  s_104:   # rep 3 | ego 1.0 | ratio 1.65 | s=145.2 m | d_ego=+0.40 d_opp=-0.49 | gap 2.8 m
+    ego: [-19.8828, 24.3527, -3.0766]
+    opp: [-17.1382, 25.377, -3.0882]
+    ego_speed: 1.0
+    opp_speed: 1.65
+  s_105:   # rep 3 | ego 2.0 | ratio 1.65 | s=61.3 m | d_ego=+0.17 d_opp=-0.47 | gap 4.1 m
+    ego: [-3.0651, -0.6711, 0.2634]
+    opp: [-6.8574, -2.3553, 0.2633]
+    ego_speed: 2.0
+    opp_speed: 3.3
+  s_106:   # rep 3 | ego 2.0 | ratio 1.40 | s=220.5 m | d_ego=-0.07 d_opp=-0.03 | gap 3.1 m
+    ego: [-18.6393, 37.8473, 0.5256]
+    opp: [-21.4686, 36.567, 0.3476]
+    ego_speed: 2.0
+    opp_speed: 2.8
+  s_107:   # rep 3 | ego 2.0 | ratio 1.35 | s=101.3 m | d_ego=+0.20 d_opp=+0.15 | gap 2.9 m
+    ego: [20.7852, 19.9352, 1.8518]
+    opp: [21.6667, 17.1688, 1.8693]
+    ego_speed: 2.0
+    opp_speed: 2.7
+  s_108:   # rep 3 | ego 1.0 | ratio 1.55 | s=112.4 m | d_ego=+0.45 d_opp=-0.57 | gap 2.6 m
+    ego: [12.9309, 25.0023, -3.1061]
+    opp: [15.5612, 26.0018, 3.057]
+    ego_speed: 1.0
+    opp_speed: 1.55
+  s_109:   # rep 3 | ego 1.5 | ratio 1.65 | s=140.3 m | d_ego=+0.40 d_opp=+0.33 | gap 3.45 m
+    ego: [-15.029, 24.5984, -3.104]
+    opp: [-11.5922, 24.6917, -3.1354]
+    ego_speed: 1.5
+    opp_speed: 2.475
+  s_110:   # rep 3 | ego 1.0 | ratio 1.40 | s=20.9 m | d_ego=-0.45 d_opp=-0.07 | gap 2.3 m
+    ego: [-39.2974, -2.8852, -0.9355]
+    opp: [-40.3279, -0.7858, -0.9603]
+    ego_speed: 1.0
+    opp_speed: 1.4
+  s_111:   # rep 3 | ego 1.5 | ratio 1.30 | s=183.1 m | d_ego=-0.07 d_opp=-0.51 | gap 2.4 m
+    ego: [-47.7234, 28.6867, 2.0489]
+    opp: [-46.1752, 26.7943, 2.0616]
+    ego_speed: 1.5
+    opp_speed: 1.95
+  s_112:   # rep 3 | ego 1.5 | ratio 1.40 | s=8.8 m | d_ego=+0.41 d_opp=-0.47 | gap 2.7 m
+    ego: [-45.61, 7.456, -0.9458]
+    opp: [-47.8908, 9.1555, -0.9734]
+    ego_speed: 1.5
+    opp_speed: 2.1
+  s_113:   # rep 3 | ego 2.0 | ratio 1.25 | s=285.0 m | d_ego=+0.40 d_opp=+0.53 | gap 2.5 m
+    ego: [-64.8106, 53.3586, -3.1392]
+    opp: [-62.324, 53.2377, 3.1181]
+    ego_speed: 2.0
+    opp_speed: 2.5
+  s_114:   # rep 3 | ego 2.0 | ratio 1.20 | s=300.6 m | d_ego=-0.53 d_opp=+0.38 | gap 2.3 m
+    ego: [-74.0523, 48.7867, -0.7694]
+    opp: [-75.0196, 51.0375, -0.8713]
+    ego_speed: 2.0
+    opp_speed: 2.4
+  s_115:   # rep 3 | ego 1.0 | ratio 1.25 | s=336.5 m | d_ego=-0.51 d_opp=+0.20 | gap 2.0 m
+    ego: [-53.7667, 19.9075, -1.1249]
+    opp: [-53.9832, 22.0183, -1.1356]
+    ego_speed: 1.0
+    opp_speed: 1.25
+  s_116:   # rep 3 | ego 1.5 | ratio 1.20 | s=78.9 m | d_ego=+0.35 d_opp=+0.26 | gap 2.1 m
+    ego: [13.877, 4.0557, 0.2478]
+    opp: [11.8617, 3.4403, 0.2665]
+    ego_speed: 1.5
+    opp_speed: 1.8
+  s_117:   # rep 3 | ego 2.0 | ratio 1.55 | s=244.4 m | d_ego=+0.26 d_opp=+0.46 | gap 3.7 m
+    ego: [-24.6155, 47.9924, 3.1029]
+    opp: [-20.93, 47.6249, 3.0965]
+    ego_speed: 2.0
+    opp_speed: 3.1
+  s_118:   # rep 3 | ego 1.0 | ratio 1.95 | s=328.6 m | d_ego=-0.29 d_opp=+0.18 | gap 3.4 m
+    ego: [-56.8787, 27.1627, -1.1402]
+    opp: [-57.8669, 30.45, -1.1414]
+    ego_speed: 1.0
+    opp_speed: 1.95
+  s_119:   # rep 3 | ego 1.0 | ratio 2.00 | s=41.0 m | d_ego=-0.02 d_opp=-0.57 | gap 3.5 m
+    ego: [-22.5733, -6.1144, 0.2636]
+    opp: [-25.8103, -7.5519, 0.264]
+    ego_speed: 1.0
+    opp_speed: 2.0
+  s_120:   # rep 3 | ego 2.0 | ratio 1.30 | s=272.8 m | d_ego=-0.07 d_opp=-0.42 | gap 2.7 m
+    ego: [-52.6104, 52.6206, 2.9422]
+    opp: [-49.8946, 52.4352, 2.9454]
+    ego_speed: 2.0
+    opp_speed: 2.6
+  s_121:   # rep 3 | ego 2.0 | ratio 1.70 | s=19.7 m | d_ego=+0.55 d_opp=-0.04 | gap 4.3 m
+    ego: [-39.1601, -1.3689, -0.9532]
+    opp: [-42.1228, 1.8009, -0.9516]
+    ego_speed: 2.0
+    opp_speed: 3.4
+  s_122:   # rep 3 | ego 1.5 | ratio 1.50 | s=199.6 m | d_ego=-0.30 d_opp=-0.46 | gap 3.0 m
+    ego: [-39.1272, 37.1251, -0.2043]
+    opp: [-42.0537, 37.3869, -0.047]
+    ego_speed: 1.5
+    opp_speed: 2.25
+  s_123:   # rep 3 | ego 1.5 | ratio 1.80 | s=260.5 m | d_ego=+0.37 d_opp=+0.33 | gap 3.9 m
+    ego: [-40.6407, 49.8123, 2.9511]
+    opp: [-36.7973, 49.125, 2.9635]
+    ego_speed: 1.5
+    opp_speed: 2.7
+  s_124:   # rep 3 | ego 1.0 | ratio 1.90 | s=179.1 m | d_ego=+0.29 d_opp=+0.15 | gap 3.3 m
+    ego: [-46.1356, 25.016, 2.0694]
+    opp: [-44.3583, 22.2225, 2.0997]
+    ego_speed: 1.0
+    opp_speed: 1.9
+  s_125:   # rep 3 | ego 1.0 | ratio 1.70 | s=56.5 m | d_ego=-0.27 d_opp=+0.31 | gap 2.9 m
+    ego: [-7.5749, -2.3403, 0.2634]
+    opp: [-10.5252, -2.5361, 0.2619]
+    ego_speed: 1.0
+    opp_speed: 1.7
+  s_126:   # rep 3 | ego 1.0 | ratio 1.30 | s=223.0 m | d_ego=-0.08 d_opp=+0.32 | gap 2.1 m
+    ego: [-16.6151, 39.3132, 0.7267]
+    opp: [-18.5107, 38.3776, 0.5612]
+    ego_speed: 1.0
+    opp_speed: 1.3
+  s_127:   # rep 3 | ego 1.0 | ratio 1.75 | s=94.7 m | d_ego=-0.04 d_opp=-0.40 | gap 3.0 m
+    ego: [22.893, 13.6272, 1.8586]
+    opp: [24.0512, 10.8029, 1.761]
+    ego_speed: 1.0
+    opp_speed: 1.75
+  s_128:   # rep 3 | ego 1.0 | ratio 1.85 | s=39.2 m | d_ego=-0.25 d_opp=-0.13 | gap 3.2 m
+    ego: [-24.3212, -6.8264, 0.2601]
+    opp: [-27.4403, -7.5445, 0.2681]
+    ego_speed: 1.0
+    opp_speed: 1.85
+  s_129:   # rep 3 | ego 1.5 | ratio 1.90 | s=319.1 m | d_ego=-0.44 d_opp=-0.19 | gap 4.2 m
+    ego: [-61.4759, 35.3984, -0.9864]
+    opp: [-63.8322, 38.8147, -0.8242]
+    ego_speed: 1.5
+    opp_speed: 2.85
+  s_130:   # rep 3 | ego 2.0 | ratio 1.75 | s=153.2 m | d_ego=-0.43 d_opp=-0.13 | gap 4.5 m
+    ego: [-27.7617, 22.8971, -2.5285]
+    opp: [-23.431, 24.4256, -2.9269]
+    ego_speed: 2.0
+    opp_speed: 3.5
+  s_131:   # rep 3 | ego 1.5 | ratio 1.60 | s=314.6 m | d_ego=+0.59 d_opp=-0.32 | gap 3.3 m
+    ego: [-63.4525, 39.5584, -0.8198]
+    opp: [-66.3953, 41.3163, -0.7989]
+    ego_speed: 1.5
+    opp_speed: 2.4
+  s_132:   # rep 3 | ego 2.0 | ratio 1.50 | s=265.7 m | d_ego=+0.42 d_opp=-0.04 | gap 3.5 m
+    ego: [-45.8061, 50.7691, 2.9492]
+    opp: [-42.2843, 50.5436, 2.9497]
+    ego_speed: 2.0
+    opp_speed: 3.0
+  s_133:   # rep 3 | ego 2.0 | ratio 1.80 | s=205.8 m | d_ego=+0.41 d_opp=+0.58 | gap 4.7 m
+    ego: [-32.8711, 36.6427, -0.1314]
+    opp: [-37.4288, 37.6653, -0.2008]
+    ego_speed: 2.0
+    opp_speed: 3.6
+  s_134:   # rep 3 | ego 1.5 | ratio 1.70 | s=277.3 m | d_ego=-0.16 d_opp=-0.47 | gap 3.6 m
+    ego: [-57.0233, 53.4957, 3.0112]
+    opp: [-53.4061, 53.1808, 2.9441]
+    ego_speed: 1.5
+    opp_speed: 2.55
+  s_135:   # rep 3 | ego 1.0 | ratio 1.80 | s=335.4 m | d_ego=+0.28 d_opp=-0.59 | gap 3.1 m
+    ego: [-53.5121, 21.1987, -1.1312]
+    opp: [-55.6046, 23.6466, -1.1408]
+    ego_speed: 1.0
+    opp_speed: 1.8
+  s_136:   # rep 3 | ego 1.5 | ratio 1.25 | s=118.0 m | d_ego=-0.02 d_opp=-0.57 | gap 2.25 m
+    ego: [7.2757, 25.3473, -3.1169]
+    opp: [9.5147, 25.9458, -3.1225]
+    ego_speed: 1.5
+    opp_speed: 1.875
+  s_137:   # rep 3 | ego 1.0 | ratio 1.60 | s=249.8 m | d_ego=+0.16 d_opp=-0.14 | gap 2.7 m
+    ego: [-30.009, 48.3749, 3.059]
+    opp: [-27.2963, 48.4826, 3.0951]
+    ego_speed: 1.0
+    opp_speed: 1.6
+  s_138:   # rep 3 | ego 1.0 | ratio 1.35 | s=290.9 m | d_ego=+0.20 d_opp=+0.49 | gap 2.2 m
+    ego: [-70.5984, 53.4559, -3.056]
+    opp: [-68.409, 53.2732, -3.1226]
+    ego_speed: 1.0
+    opp_speed: 1.35
+  s_139:   # rep 3 | ego 2.0 | ratio 1.90 | s=122.6 m | d_ego=+0.48 d_opp=-0.27 | gap 5.1 m
+    ego: [2.7194, 24.7394, -3.1162]
+    opp: [7.7994, 25.6084, -3.1174]
+    ego_speed: 2.0
+    opp_speed: 3.8
+  s_140:   # rep 3 | ego 1.0 | ratio 1.45 | s=171.5 m | d_ego=+0.07 d_opp=-0.40 | gap 2.4 m
+    ego: [-42.0862, 18.503, 2.1609]
+    opp: [-40.1751, 17.1006, 2.4959]
+    ego_speed: 1.0
+    opp_speed: 1.45
+  s_141:   # rep 3 | ego 2.0 | ratio 1.95 | s=229.9 m | d_ego=+0.45 d_opp=+0.28 | gap 5.3 m
+    ego: [-12.9483, 44.9801, 1.2231]
+    opp: [-15.7401, 40.6822, 0.833]
+    ego_speed: 2.0
+    opp_speed: 3.9
+  s_142:   # rep 3 | ego 1.5 | ratio 2.00 | s=129.9 m | d_ego=-0.58 d_opp=+0.15 | gap 4.5 m
+    ego: [-4.5794, 25.6141, -3.1234]
+    opp: [-0.0669, 24.9946, -3.1198]
+    ego_speed: 1.5
+    opp_speed: 3.0
+  s_143:   # rep 3 | ego 2.0 | ratio 1.60 | s=208.8 m | d_ego=+0.35 d_opp=-0.59 | gap 3.9 m
+    ego: [-29.9123, 36.224, -0.1306]
+    opp: [-33.9233, 35.7873, -0.165]
+    ego_speed: 2.0
+    opp_speed: 3.2
+  s_144:   # rep 3 | ego 1.0 | ratio 1.20 | s=162.0 m | d_ego=-0.30 d_opp=-0.56 | gap 1.9 m
+    ego: [-33.9053, 16.7203, -2.6462]
+    opp: [-32.7158, 18.0197, -2.2938]
+    ego_speed: 1.0
+    opp_speed: 1.2
+  s_145:   # rep 3 | ego 1.5 | ratio 1.35 | s=2.3 m | d_ego=+0.34 d_opp=+0.28 | gap 2.55 m
+    ego: [-49.1806, 12.8431, -1.0692]
+    opp: [-50.4331, 15.0592, -1.0851]
+    ego_speed: 1.5
+    opp_speed: 2.025
+  s_146:   # rep 3 | ego 1.5 | ratio 1.55 | s=29.5 m | d_ego=+0.51 d_opp=-0.06 | gap 3.15 m
+    ego: [-33.7608, -8.5131, 0.1072]
+    opp: [-35.9753, -7.2286, -1.1036]
+    ego_speed: 1.5
+    opp_speed: 2.325
+  s_147:   # rep 3 | ego 1.5 | ratio 1.75 | s=51.0 m | d_ego=+0.42 d_opp=+0.09 | gap 3.75 m
+    ego: [-13.0884, -3.1124, 0.2632]
+    opp: [-16.6246, -4.4022, 0.2633]
+    ego_speed: 1.5
+    opp_speed: 2.625
+  s_148:   # rep 3 | ego 2.0 | ratio 1.45 | s=239.5 m | d_ego=-0.12 d_opp=+0.21 | gap 3.3 m
+    ego: [-19.7506, 48.1567, 3.0925]
+    opp: [-16.4684, 47.6774, 3.1011]
+    ego_speed: 2.0
+    opp_speed: 2.9
+  s_149:   # rep 3 | ego 1.5 | ratio 1.45 | s=192.2 m | d_ego=+0.02 d_opp=+0.04 | gap 2.85 m
+    ego: [-46.2186, 36.7816, 0.6157]
+    opp: [-48.1048, 34.6631, 1.1207]
+    ego_speed: 1.5
+    opp_speed: 2.175
+  s_150:   # rep 3 | ego 1.5 | ratio 1.95 | s=160.0 m | d_ego=-0.22 d_opp=-0.31 | gap 4.35 m
+    ego: [-32.3756, 17.8895, -2.2763]
+    opp: [-29.6441, 21.3256, -2.4406]
+    ego_speed: 1.5
+    opp_speed: 2.925
+  s_151:   # rep 3 | ego 2.0 | ratio 2.00 | s=81.5 m | d_ego=-0.39 d_opp=-0.41 | gap 5.5 m
+    ego: [16.5875, 4.1326, 0.3873]
+    opp: [11.2663, 2.5782, 0.2671]
+    ego_speed: 2.0
+    opp_speed: 4.0
+  s_152:   # rep 3 | ego 1.5 | ratio 1.85 | s=90.6 m | d_ego=-0.46 d_opp=+0.46 | gap 4.05 m
+    ego: [24.1757, 9.5582, 1.4196]
+    opp: [20.6938, 7.2413, 0.5396]
+    ego_speed: 1.5
+    opp_speed: 2.775
+  s_153:   # rep 3 | ego 1.0 | ratio 1.50 | s=69.9 m | d_ego=+0.09 d_opp=-0.13 | gap 2.5 m
+    ego: [5.2726, 1.4924, 0.2638]
+    opp: [2.9173, 0.6245, 0.2627]
+    ego_speed: 1.0
+    opp_speed: 1.5
