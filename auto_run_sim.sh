@@ -79,16 +79,15 @@ source install/local_setup.bash
 if [ ! -f "$RESULTS_DIR/opp_overtake_settings.yaml" ]; then
     cp "$WS_DIR/src/f1tenth_gym_ros/config/opp_overtake_settings.yaml" "$RESULTS_DIR/opp_overtake_settings.yaml"
 fi
-PERSONALITY=$(python3 -c "
+read -r PERSONALITY INTERCEPTOR <<< "$(python3 -c "
 import yaml
 with open('$RESULTS_DIR/opp_overtake_settings.yaml', 'r') as f:
     config = yaml.safe_load(f)
-    session_key = f'session_{$SESSION_ID}'
-    if session_key in config['overtake_profiles']:
-        print(config['overtake_profiles'][session_key]['controller_node'])
-    else:
-        print('overtake')  # default fallback
-")
+profile = config['overtake_profiles'].get('session_$SESSION_ID') or {}
+# defaults: 'overtake' controller, original 'interceptor' planner
+print(profile.get('controller_node', 'overtake'), profile.get('interceptor_node', 'interceptor'))
+")"
+echo "Opponent controller: $PERSONALITY | interceptor: $INTERCEPTOR"
 
 # --- tmux Orchestration ---
 echo "Initializing tmux session: $TMUX_SESSION"
@@ -110,7 +109,7 @@ tmux split-window -h -t "$TMUX_SESSION":0
 tmux send-keys -t "$TMUX_SESSION":0.1 "
 source /opt/ros/foxy/setup.bash
 source install/local_setup.bash
-ros2 launch f1tenth_gym_ros maneuver_launch.py controller:=$PERSONALITY 2>&1 | tee $RESULTS_DIR/maneuvers.log
+ros2 launch f1tenth_gym_ros maneuver_launch.py controller:=$PERSONALITY interceptor:=$INTERCEPTOR 2>&1 | tee $RESULTS_DIR/maneuvers.log
 " C-m
 
 tmux select-layout -t "$TMUX_SESSION" even-horizontal

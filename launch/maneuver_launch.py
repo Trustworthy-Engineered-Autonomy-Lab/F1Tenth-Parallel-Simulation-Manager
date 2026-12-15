@@ -18,7 +18,7 @@ def generate_launch_description():
     nodes = [
         pipeline_node(package='frenet_frame_conv', executable='frenet_node'),
         pipeline_node(package='overtake_controller', executable='imm_filter'),
-        pipeline_node(package='overtake_controller', executable='interceptor'),
+        pipeline_node(package='overtake_controller', executable=LaunchConfiguration('interceptor')),
         pipeline_node(package='overtake_controller', executable=LaunchConfiguration('controller')),
         # Opponent odometry initializes the defensive IMM during WARMUP only.
         pipeline_node(package='lidar_processing', executable='sim_opp_frenet.py', parameters=[params]),
@@ -37,6 +37,8 @@ def generate_launch_description():
         pipeline_node(package='data_logger', executable='data_logger'),
     ]
     actions = [DeclareLaunchArgument('controller', default_value='overtake'),
+               DeclareLaunchArgument('interceptor', default_value='interceptor',
+                                     description='interceptor, interceptor_left or interceptor_right'),
                DeclareLaunchArgument('scenario_manager', default_value='true')]
     # A dead planner must not leave the cars silently circling on fallback control.
     for node in nodes:

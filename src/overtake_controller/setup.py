@@ -20,8 +20,11 @@ setup(
     entry_points={
         'console_scripts': [
             'imm_filter = overtake_controller.imm_filterpy:main',
-            'interceptor = overtake_controller.interceptor:main',
             'ego_ftg = overtake_controller.ego_ftg:main',
+            ### Interceptor (overtake path planner) implementations
+            'interceptor = overtake_controller.interceptor:main',
+            'interceptor_left = overtake_controller.interceptor_left:main',
+            'interceptor_right = overtake_controller.interceptor_right:main',
             ### Overtake implementations
             'overtake = overtake_controller.overtake:main',
             'overtake_aggressive = overtake_controller.overtake_aggressive:main',

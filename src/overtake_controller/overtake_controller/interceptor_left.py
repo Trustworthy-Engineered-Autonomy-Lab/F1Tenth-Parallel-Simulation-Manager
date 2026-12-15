@@ -11,6 +11,7 @@ from geometry_msgs.msg import PoseStamped, Point
 from sensor_msgs.msg import LaserScan
 from visualization_msgs.msg import Marker, MarkerArray
 from std_msgs.msg import String
+from lidar_processing.scenario_lifecycle import ScenarioLifecycle
 
 
 @dataclass
@@ -50,6 +51,14 @@ class OvertakeInterceptorNode(Node):
 
     def __init__(self):
         super().__init__('overtake_interceptor_left')
+
+        # Scenario reset/shutdown handling from env_manager (same as interceptor.py).
+        # Must be created before the subscriptions/timer: it wraps these
+        # callbacks so they only run during RUNNING and are ignored while the
+        # cars are being reset between scenarios.
+        self.lifecycle = ScenarioLifecycle(self, self.reset_scenario, (
+            'ego_odom_callback', 'opp_odom_callback', 'imm_path_callback',
+            'scan_callback', 'continuous_rrt_update'), allowed_phases=('RUNNING',))
 
         # ---------------- ROS I/O ----------------
         self.ego_odom_sub = self.create_subscription(
@@ -151,6 +160,20 @@ class OvertakeInterceptorNode(Node):
     # ============================================================
     # ROS callbacks
     # ============================================================
+
+    def reset_scenario(self, _message):
+        """Forget everything from the previous scenario (called by env_manager reset)."""
+        self.locked_spline = None
+        self.last_tree_nodes = []
+        self.last_goal = None
+        self.last_start = None
+        self.ego_data_received = self.opp_data_received = self.imm_data_received = False
+        self.ego_speed = self.opp_speed = 0.0
+        self.scan_ranges = np.array([], dtype=float)
+        self.controller_status = "FTG"
+        self.publish_empty_path()
+        self.clear_rrt_markers()
+        self.set_mode("FTG")
 
     def status_callback(self, msg):
         self.controller_status = msg.data
