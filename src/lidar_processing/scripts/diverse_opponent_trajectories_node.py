@@ -145,79 +145,61 @@ def dijkstra(
                 heapq.heappush(pq, (nd, next(counter), v))
     return None
 
+# Getting rid of the diverse_oppoenent_paths and greedy_diverse_select
+def _yen_candidates(roadmap, start, goals, first, pool):
+    """Up to `pool` loopless start->goal paths in increasing cost order."""
+    A = [first]
+    seen = {tuple(first[0])}
+    heap = []
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Diverse search  (Yen's k-shortest-paths + edge-overlap diversity, goal-set form)
-# ─────────────────────────────────────────────────────────────────────────────
-def diverse_roadmap_search(
-    roadmap: Roadmap,
-    start: object,
-    goals: Set[object],
-    k: int = 3,
-    max_overlap: float = 0.5,
-    candidate_pool: int = 25,
-) -> List[Tuple[List[object], float]]:
-    """Up to k diverse start->(any goal) paths. A candidate is accepted only if
-    its interior-edge overlap with every already-accepted path is <= max_overlap."""
+    def push_spurs(base):
+        for i in range(len(base) - 1):
+            root = base[: i + 1]
+            removed_edges = {(p[i], p[i + 1]) for p, _ in A
+                             if len(p) > i + 1 and p[: i + 1] == root}
+            res = dijkstra(roadmap, base[i], goals, set(root[:-1]), removed_edges)
+            if res is None:
+                continue
+            total = root[:-1] + res[0]
+            if tuple(total) not in seen:
+                seen.add(tuple(total))
+                heapq.heappush(heap, (roadmap.path_cost(total), total))
+
+    push_spurs(first[0])
+    while heap and len(A) < pool:
+        cost, path = heapq.heappop(heap)
+        A.append((path, cost))
+        push_spurs(path)
+    return A
+
+
+def diverse_roadmap_search(roadmap, start, goals, k=3, min_distance=0.5,
+                           candidate_pool=25, cost_slack=2.0):
+    """Yen candidate pool, then greedy max-min edge-distance selection."""
     first = dijkstra(roadmap, start, goals)
     if first is None:
         return []
 
-    accepted: List[Tuple[List[object], float]] = [first]
-    candidate_heap: List[Tuple[float, int, List[object]]] = []
-    seen_paths = {tuple(first[0])}
-    A = [first[0]]
-    tie = itertools.count()                         # heap tiebreaker (paths never compared)
+    cands = [c for c in _yen_candidates(roadmap, start, goals, first, candidate_pool)
+             if c[1] <= first[1] * cost_slack]
+    edges = [roadmap.path_edges(p) for p, _ in cands]
 
-    def push_yen_candidates(base_path: List[object]) -> None:
-        for i in range(len(base_path) - 1):
-            spur_node = base_path[i]
-            root_path = base_path[: i + 1]
+    def distance(i, j):
+        union = len(edges[i] | edges[j])
+        return 1.0 - len(edges[i] & edges[j]) / union if union else 0.0
 
-            removed_edges = set()
-            for p in A:
-                if len(p) > i and p[: i + 1] == root_path:
-                    removed_edges.add((p[i], p[i + 1]))
-            removed_nodes = set(root_path[:-1])
+    selected = [0]                      # seed with the shortest path
+    min_d = {i: distance(i, 0) for i in range(1, len(cands))}
+    while min_d and len(selected) < k:
+        best = max(min_d, key=lambda i: (min_d[i], -cands[i][1]))
+        if min_d[best] < min_distance:
+            break
+        selected.append(best)
+        del min_d[best]
+        for i in min_d:
+            min_d[i] = min(min_d[i], distance(i, best))
 
-            result = dijkstra(roadmap, spur_node, goals, removed_nodes, removed_edges)
-            if result is None:
-                continue
-            spur_path, _ = result
-            total_path = root_path[:-1] + spur_path
-            if tuple(total_path) in seen_paths:
-                continue
-            total_cost = roadmap.path_cost(total_path)
-            heapq.heappush(candidate_heap, (total_cost, next(tie), total_path))
-            seen_paths.add(tuple(total_path))
-
-    if len(accepted) >= k:
-        return accepted
-
-    push_yen_candidates(first[0])
-
-    while candidate_heap and len(A) < candidate_pool:
-        cost, _, path = heapq.heappop(candidate_heap)
-        A.append(path)
-
-        new_edges = roadmap.path_edges(path)
-        is_diverse = True
-        for acc_path, _ in accepted:
-            acc_edges = roadmap.path_edges(acc_path)
-            overlap = len(new_edges & acc_edges) / max(1, len(new_edges))
-            if overlap > max_overlap:
-                is_diverse = False
-                break
-
-        if is_diverse:
-            accepted.append((path, cost))
-            if len(accepted) >= k:
-                break
-
-        push_yen_candidates(path)
-
-    return accepted
-
+    return [cands[i] for i in selected]
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Build a Roadmap from a bag of opponent splines
@@ -324,7 +306,12 @@ class DiverseOpponentTrajectories(Node):
 
         # ---- parameters ----
         self.k = 3
-        self.max_overlap = 0.5
+
+        # parameters for a greedy appraoch
+
+        self.roadmap_min_distance = 0.5   # min Jaccard edge distance to already-picked paths
+        self.roadmap_cost_slack = 2.0     # drop candidates costing > slack * cheapest
+
         self.candidate_pool = 25
         self.node_res = 0.20          # m, interior fusion grid
         self.goal_res = 0.60          # m, endpoint clustering grid (caps goals ~5)
@@ -381,9 +368,10 @@ class DiverseOpponentTrajectories(Node):
 
         try:
             accepted = diverse_roadmap_search(
-                roadmap, Roadmap.START, goals,
-                k=self.k, max_overlap=self.max_overlap,
-                candidate_pool=self.candidate_pool)
+                roadmap, Roadmap.START, goals, k=self.k,
+                min_distance=self.roadmap_min_distance,
+                candidate_pool=self.candidate_pool,
+                cost_slack=self.roadmap_cost_slack)
         except Exception as e:  # never let a graph edge-case kill the node
             self.get_logger().warn(f"diverse search failed: {e}")
             return

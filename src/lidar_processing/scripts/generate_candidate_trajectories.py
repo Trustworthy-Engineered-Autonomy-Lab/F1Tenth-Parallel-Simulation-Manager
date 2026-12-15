@@ -66,7 +66,8 @@ class OpponentIntentPredictor(Node):
 
         # roadmap search over the RRT* opponent paths (same values as diverse_opponent_trajectories_node)
         self.roadmap_k = 3                # diverse opponent trajectories fed to the Stackelberg game
-        self.roadmap_max_overlap = 0.5
+        self.roadmap_min_distance = 0.5   # min Jaccard edge distance to already-picked paths
+        self.roadmap_cost_slack = 2.0     # drop candidates costing > slack * cheapest
         self.roadmap_candidate_pool = 25
         self.roadmap_node_res = 0.20      # m, interior fusion grid
         self.roadmap_goal_res = 0.60      # m, endpoint clustering grid
@@ -373,7 +374,9 @@ class OpponentIntentPredictor(Node):
         try:
             accepted = diverse_roadmap_search(
                 roadmap, Roadmap.START, goals, k=self.roadmap_k,
-                max_overlap=self.roadmap_max_overlap, candidate_pool=self.roadmap_candidate_pool)
+                min_distance=self.roadmap_min_distance,
+                candidate_pool=self.roadmap_candidate_pool,
+                cost_slack=self.roadmap_cost_slack)
         except Exception as e:  # never let a graph edge-case kill the node
             self.get_logger().warn(f"diverse search failed: {e}")
             return []
